@@ -8,7 +8,7 @@ import '../styles/global.css';
 const { 
   title = "Expert Carpet Cleaner Hull | Upholstery & Commercial Cleaning", 
   description = "Professional domestic and commercial carpet cleaning in Hull & East Riding. We specialize in upholstery cleaning, rug cleaning, and end of tenancy cleaning.",
-  robots = "index, follow" //
+  robots = "index, follow"
 } = Astro.props;
 
 // Local Business Schema JSON-LD
@@ -65,53 +65,32 @@ const schema = {
     <!-- Inject SEO Schema -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CET7VHC6EN"></script>
+    <!-- Google Tag Manager -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-T6DNVCGJ');
+    </script>
+    <!-- End Google Tag Manager -->
 
-      // 1. Google Analytics Property
-      gtag('config', 'G-CET7VHC6EN');
-      
-      // 2. Google Ads Property (ADDED FOR CLIENT)
-      gtag('config', 'AW-17894501654');
-
-      // 3. Master Conversion Helper Function (Fires for both Google Ads & Facebook)
+    <!-- Master Conversion Helper Function (Pushes to GTM Data Layer) -->
+    <script is:inline>
       window.reportConversion = function() {
-        // Send Conversion to Google Ads
-        gtag('event', 'conversion', {
-            'send_to': 'AW-17894501654/wOD8CLawz7wcEJba4dRC'
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            'event': 'call_button_clicked'
         });
-
-        // Send Lead Conversion to Facebook
-        if (typeof fbq === 'function') {
-            fbq('track', 'Lead');
-        }
       };
     </script>
-
-    <!-- Meta Pixel Code -->
-    <script is:inline>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1748644969464555');
-      fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1748644969464555&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-
   </head>
   <body class="bg-brand-white antialiased text-brand-dark overflow-x-hidden">
+    
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6DNVCGJ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     
     <Navigation />
     
